@@ -1,15 +1,17 @@
-import { Outlet } from "react-router-dom";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import { Outlet } from 'react-router-dom'
+import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 
 function PublicLayout() {
   return (
-    <div>
+    <div className="public-layout">
       <Navbar />
-      <Outlet />
+      <main className="public-main">
+        <Outlet />
+      </main>
       <Footer />
     </div>
-  );
+  )
 }
 
-export default PublicLayout;
+export default PublicLayout

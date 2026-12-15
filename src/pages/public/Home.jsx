@@ -4,6 +4,12 @@ function Home() {
     <div>
       <div className="div-home-p1">
         <div className="div-home-p1-a1">
+          <h1>Create, Read,Inspire.</h1>
+            <div className="div-home-p1-a1-text">
+              <p>Discover stories written by amazing people. Share
+                your knowledge and inspire others with your unique
+                <br />perspective.</p>
+            </div> 
           
 
         </div>
