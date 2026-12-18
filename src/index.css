@@ -1,4 +1,6 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
 
 :root {
   --primary: #4f46e5;
@@ -59,7 +61,7 @@ a {
 
 .link-div-nav {
     display: flex;
-    margin: 14px 800px 14px 470px;
+    margin: 14px 500px 14px 470px;
     gap: 20px;
 }
 
