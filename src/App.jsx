@@ -37,7 +37,7 @@ const router = createBrowserRouter([
         element: <Posts />
       },
       {
-        path: 'postdetail/:id',
+        path: 'posts/:id',
         element: <PostDetail />
       },
       {

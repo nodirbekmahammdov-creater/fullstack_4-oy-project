@@ -137,7 +137,10 @@ function Posts() {
                     </small>
                   </div>
 
-                  <Link className="div-home-p3-read" to="/postdetail">
+                  <Link
+                    className="div-home-p3-read"
+                    to={`/posts/${post.id}`}
+                  >
                     Read more →
                   </Link>
                 </div>

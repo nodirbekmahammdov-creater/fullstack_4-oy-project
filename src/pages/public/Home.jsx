@@ -136,9 +136,12 @@ function Home() {
                     {post.author} · {new Date(post.createdAt).toLocaleDateString('en-US')}
                   </small>
                 </div>
-                <Link className="div-home-p3-read" to="/postdetail">
-                Read more→
-              </Link>
+                <Link
+                  className="div-home-p3-read"
+                  to={`/posts/${post.id}`}
+                >
+                  Read more →
+                </Link>
               </div>
             ))}
 
