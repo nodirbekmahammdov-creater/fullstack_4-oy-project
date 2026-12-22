@@ -51,7 +51,7 @@ function Home() {
 
           <div className="div-home-p1-btn1-2">
             <Link className="Navbar-link posts" to="/Posts">
-              Posts →
+              Explore Posts →
             </Link>
 
             <Link className="Navbar-link login" to="/login">

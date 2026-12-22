@@ -1,3 +1,4 @@
+
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 // Layouts
@@ -5,84 +6,82 @@ import PublicLayout from './layouts/PublicLayout'
 import AdminLayout from './layouts/AdminLayout'
 import AuthLayout from './layouts/AuthLayout'
 
-// Pages
+// Public pages
 import Home from './pages/public/Home'
 import Posts from './pages/public/Posts'
 import PostDetail from './pages/public/PostDetail'
 
+// Auth pages
 import Login from './pages/auth/Login'
 
-import CreatePost from './pages/admin/CreatePost'
+// Admin pages
 import Dashboard from './pages/admin/Dashboard'
+import CreatePost from './pages/admin/CreatePost'
 
-const homePaths = ['home', 'public', 'public/home']
-const postsPaths = ['posts', 'post', 'public/posts']
-const postDetailPaths = [
-  'postdetail',
-  'postdetail/:id',
-  'postdetails',
-  'postdetalish',
-  'postdetal',
-  'post-detail',
-  'post-details',
-  'post_detail',
-  'posts/:id',
-  'public/postdetail',
-]
-const createPostPaths = ['createpost', 'create-post', 'create_post', 'create']
-
-function mapRoutes(paths, element) {
-  return paths.map((path) => ({ path, element }))
-}
-
-const routes = createBrowserRouter([
+const router = createBrowserRouter([
+  // Public routes
   {
     path: '/',
     element: <PublicLayout />,
     children: [
-      { index: true, element: <Home /> },
-      ...mapRoutes(homePaths, <Home />),
-      ...mapRoutes(postsPaths, <Posts />),
-      ...mapRoutes(postDetailPaths, <PostDetail />),
-      { path: '*', element: <div>404 - Sahifa topilmadi</div> },
-    ],
+      {
+        index: true,
+        element: <Home />
+      },
+      {
+        path: 'home',
+        element: <Home />
+      },
+      {
+        path: 'posts',
+        element: <Posts />
+      },
+      {
+        path: 'postdetail/:id',
+        element: <PostDetail />
+      },
+      {
+        path: '*',
+        element: <div>404 - Sahifa topilmadi</div>
+      }
+    ]
   },
+
+  // Admin routes
   {
     path: '/admin',
     element: <AdminLayout />,
     children: [
-      { index: true, element: <Dashboard /> },
-      { path: 'dashboard', element: <Dashboard /> },
-      ...mapRoutes(createPostPaths, <CreatePost />),
-    ],
+      {
+        index: true,
+        element: <Dashboard />
+      },
+      {
+        path: 'dashboard',
+        element: <Dashboard />
+      },
+      {
+        path: 'createpost',
+        element: <CreatePost />
+      }
+    ]
   },
-  {
-    path: '/dashboard',
-    element: <AdminLayout />,
-    children: [{ index: true, element: <Dashboard /> }],
-  },
-  ...['createpost', 'create-post', 'create_post'].map((path) => ({
-    path: `/${path}`,
-    element: <AdminLayout />,
-    children: [{ index: true, element: <CreatePost /> }],
-  })),
-  {
-    path: '/auth',
-    element: <AuthLayout />,
-    children: [
-      { index: true, element: <Login /> },
-      { path: 'login', element: <Login /> },
-    ],
-  },
+
+  // Login routes
   {
     path: '/login',
     element: <AuthLayout />,
-    children: [{ index: true, element: <Login /> }],
-  },
+    children: [
+      {
+        index: true,
+        element: <Login />
+      }
+    ]
+  }
 ])
 
 function App() {
-  return <RouterProvider router={routes} />
+  return <RouterProvider router={router} />
 }
 
 export default App
