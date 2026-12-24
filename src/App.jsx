@@ -1,87 +1,70 @@
-
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-
+import { createBrowserRouter } from "react-router-dom";
 // Layouts
-import PublicLayout from './layouts/PublicLayout'
-import AdminLayout from './layouts/AdminLayout'
-import AuthLayout from './layouts/AuthLayout'
+import AdminLayout from "./layouts/AdminLayout";
+import AuthLayout from "./layouts/AuthLayout";
+import PublicLayout from "./layouts/PublicLayout";
 
-// Public pages
-import Home from './pages/public/Home'
-import Posts from './pages/public/Posts'
-import PostDetail from './pages/public/PostDetail'
+// pages
+// admin
+import AdminPosts from "./pages/Admin/AdminPosts";
+import Creatposts from "./pages/Admin/Creatposts";
+import Dashboard from "./pages/Admin/Dashboard";
+// auth
+import Login from "./pages/Auth/Login";
+// public
+import Home from "./pages/Public/Home";
+import PostDetails from "./pages/Public/PostDetails";
+import Posts from "./pages/Public/Posts";
 
-// Auth pages
-import Login from './pages/auth/Login'
-
-// Admin pages
-import Dashboard from './pages/admin/Dashboard'
-import CreatePost from './pages/admin/CreatePost'
-
-const router = createBrowserRouter([
-  // Public routes
+export const routes = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <PublicLayout />,
     children: [
       {
         index: true,
-        element: <Home />
+        element: <Home />,
       },
       {
-        path: 'home',
-        element: <Home />
+        path: "postDetails/:id",
+        element: <PostDetails />,
       },
       {
-        path: 'posts',
-        element: <Posts />
+        path: "posts",
+        element: <Posts />,
       },
-      {
-        path: 'posts/:id',
-        element: <PostDetail />
-      },
-      {
-        path: '*',
-        element: <div>404 - Sahifa topilmadi</div>
-      }
-    ]
+    ],
   },
-
-  // Admin routes
   {
-    path: '/admin',
-    element: <AdminLayout />,
-    children: [
-      {
-        index: true,
-        element: <Dashboard />
-      },
-      {
-        path: 'dashboard',
-        element: <Dashboard />
-      },
-      {
-        path: 'createpost',
-        element: <CreatePost />
-      }
-    ]
-  },
-
-  // Login routes
-  {
-    path: '/login',
+    path: "/auth",
     element: <AuthLayout />,
     children: [
       {
         index: true,
-        element: <Login />
-      }
-    ]
-  }
-])
-
-function App() {
-  return <RouterProvider router={router} />
-}
-
-export default App
+        element: <Login />,
+      },
+    ],
+  },
+  {
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      {
+        index: true,
+        element: <Dashboard />,
+      },
+      {
+        path: "posts",
+        element: <AdminPosts />,
+      },
+      {
+        path: "creat",
+        element: <Creatposts />,
+      },
+      {
+        path: "edit/:id",
+        element: <Creatposts />,
+      },
+    ],
+  },
+]);
