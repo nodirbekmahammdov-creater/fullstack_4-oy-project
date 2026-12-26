@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { API_URL } from "../api/api";
+import PostImage from "../components/PostImage";
 
 function RelaThing({ currentPost, initialRelated = [] }) {
   let [fallbackPosts, setFallbackPosts] = useState([]);
@@ -56,7 +57,7 @@ function RelaThing({ currentPost, initialRelated = [] }) {
           {posts.slice(0, 2).map((post) => (
             <article className="post-card" key={post.id}>
               <div className="post-image">
-                <img src={post.image} alt={post.title} />
+                <PostImage image={post.image} alt={post.title} />
 
                 <span className="post-badge">{post.category}</span>
               </div>

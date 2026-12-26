@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { FiUpload, FiX } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { API_URL, getAuthHeaders, removeToken } from "../../api/api";
+import PostImage from "../../components/PostImage";
 
 function compressImageToDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -297,8 +298,8 @@ function PostForm({ id }) {
 
             {image ? (
               <div className="relative rounded-xl overflow-hidden border border-slate-200">
-                <img
-                  src={image}
+                <PostImage
+                  image={image}
                   alt="Preview"
                   className="w-full h-44 object-cover block"
                 />

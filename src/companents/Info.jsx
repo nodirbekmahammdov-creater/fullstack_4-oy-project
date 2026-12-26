@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import PostImage from "../components/PostImage";
 
 function Info({ post }) {
     if (!post) {
@@ -49,10 +50,7 @@ function Info({ post }) {
                 </div>
 
                 <div className="info-image">
-                    <img
-                        src={post.image}
-                        alt={post.title}
-                    />
+                    <PostImage image={post.image} alt={post.title} />
                 </div>
 
                 <div className="info-content">

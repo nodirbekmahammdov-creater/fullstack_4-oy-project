@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
+import PostImage from "../components/PostImage";
 
 function LatestPosts() {
     let [posts, setPosts] = useState([]);
@@ -50,7 +51,7 @@ function LatestPosts() {
                         <article className="post-card" key={post.id}>
 
                             <div className="post-image">
-                                <img src={post.image} alt={post.title} />
+                                <PostImage image={post.image} alt={post.title} />
 
                                 <span className="post-badge">
                                     {post.category}
